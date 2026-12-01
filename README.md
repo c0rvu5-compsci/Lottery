@@ -1,7 +1,5 @@
 # Powerball Historical Data Analysis
 
-A reproducible Streamlit data-science dashboard that analyzes historical Powerball drawings, performs statistical tests, compares machine-learning models, and documents AI-assisted analytical decisions through LangChain and the OpenAI API.
-
 ## Dataset
 
 **Lottery Powerball Winning Numbers: Beginning 2010**  
@@ -10,15 +8,6 @@ Dataset page: https://data.ny.gov/en/Government-Finance/Lottery-Powerball-Winnin
 CSV download: https://data.ny.gov/api/v3/views/d6yy-54nr/export.csv?accessType=DOWNLOAD
 
 The included `data/lottery.csv` is the supplied dataset snapshot. The source is periodically updated, so future downloads may produce different results.
-
-## Project objective
-
-1. Inspect and clean historical Powerball drawing records without unjustified row deletion.
-2. Explore missing values, anomalies, distributions, number frequencies, descriptive statistics, and yearly aggregations.
-3. Test current-format white-ball and Powerball frequencies using chi-square goodness-of-fit tests.
-4. Compare Logistic Regression and Random Forest with a chronological holdout and a Dummy prevalence reference.
-5. Integrate an OpenAI language model through LangChain to critique analysis decisions and explain results.
-6. Export figures and a PDF report.
 
 ## Project structure
 
@@ -91,8 +80,6 @@ Add `OPENAI_API_KEY=your_real_key` to `.env`, then run:
 streamlit run src/app.py
 ```
 
-Do not commit `.env` or expose your API key.
-
 ## Analysis methodology
 
 ### Data quality
@@ -123,17 +110,3 @@ A chronological split prevents future-draw information from entering training fe
 ### AI-assisted workflow
 
 The AI assistant uses `langchain-openai` and `ChatOpenAI`. It sends prompts and compact analysis context to the OpenAI API only when the user submits a question or requests a decision review. The decision-review section covers missing-value handling, anomaly detection, statistical-test selection, and ML design. Students must independently record whether each recommendation was accepted, modified, or rejected and explain why.
-
-## Reproducibility
-
-- The included CSV is the dataset snapshot used by this project.
-- Dependencies are listed in `requirements.txt`.
-- Random states are fixed for model training.
-- ML evaluation uses a chronological split.
-- Figures are regenerated in `figures/` when the Streamlit app runs.
-- The PDF report can be downloaded from the final tab.
-- For grading, commit source code, README, requirements, and dataset (subject to course/data redistribution rules) to an individual public GitHub repository. Never commit `.env`.
-
-## Important limitations
-
-Powerball drawings are designed to be random. Historical frequencies and machine-learning scores do not establish a reliable predictive edge. The models are included to demonstrate a reproducible supervised-learning workflow, not to recommend lottery numbers or gambling behavior.

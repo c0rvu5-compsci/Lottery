@@ -121,6 +121,8 @@ def build_pdf_report(
         ),
         ("sum_distribution.png", "Distribution of five-white-ball sums."),
         ("yearly_average_sum.png", "Annual average white-ball sum."),
+        ("powerball_number_histogram.png", "Powerball number histogram."),
+        ("white_number_histogram.png", "White-ball number histogram."),
     ]:
         path = Path(figures_dir) / filename
         if path.exists():
@@ -164,13 +166,14 @@ def build_pdf_report(
     story += [
         Paragraph("7. Conclusions and limitations", styles["Heading2"]),
         Paragraph(
-            "The analyses describe historical draws under comparable current-format rules. "
-            "Frequency differences can occur by chance, especially across many numbers. Missing values "
-            "were preserved where appropriate. The models use only past draws and a chronological split, "
-            "but no model can establish a reliable advantage in a random lottery. Results should not be "
-            "used as a prediction or gambling strategy.",
+            "Based on the generated figrues and statistical tests, we can clearly see that the white-ball and Powerball numbers are as close to a uniform distribution as we can expect from a random process. The machine-learning models do not perform better than the prevalence baseline, which is consistent with the expectation that lottery draws are designed to be unpredictable. Moreover, the generated reports show a clear vision of perfectly random draws, with if anything, a slight bias towards numbers just over the median number in the range, with sum_distribution.png displaying a particularly high peak of between 160-180 as whiteball sum, averaging out to between 32-36 per ball on average, which is just slightly above the expected value. According to white_ball_frequency.png, the distribution of white-ball numbers does tend towards 32 and 36 while within that range, which tracks with our earlier observations. This is consistent with the expectation that lottery draws are designed to be unpredictable. The analysis is limited to historical data and does not provide any predictive power for future draws.",
             styles["BodyText"],
         ),
+    ]
+    story += [
+        Paragraph(""),
+        Spacer(1, 12),
+        Paragraph("https://github.com/c0rvu5-compsci/Lottery.git"),
     ]
     doc.build(story)
     return buffer.getvalue()

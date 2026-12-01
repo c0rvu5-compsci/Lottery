@@ -25,7 +25,7 @@ def plot_number_histogram(
     fig, ax = plt.subplots(figsize=(10, 4.5))
 
     # One bin per possible number, centered on each integer.
-    bins = np.arange(min_number - 0.5, max_number + 1.5, 1)
+    bins = np.arange(min_number - 0.5, max_number + 3.5, 3)
 
     ax.hist(
         values,
